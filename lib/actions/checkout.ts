@@ -11,7 +11,7 @@ if (!process.env.STRIPE_SECRET_KEY) {
 }
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2026-01-28.clover",
+  apiVersion: "2026-12-16.endive",
 });
 
 // Types
@@ -155,7 +155,7 @@ export async function createCheckoutSession(
     // Build session parameters
     const sessionParams: Stripe.Checkout.SessionCreateParams = {
       mode: "payment",
-      payment_method_types: ["card"],
+      allowed_payment_method_types: ["card"],
       line_items: lineItems,
       shipping_address_collection: {
         allowed_countries: [
