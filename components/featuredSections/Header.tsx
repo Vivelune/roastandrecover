@@ -14,7 +14,7 @@ import {
   FileText,
   Mail
 } from "lucide-react";
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import { Show, SignInButton, UserButton } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -119,14 +119,14 @@ export function Header() {
         {/* Actions */}
         <div className="flex items-center gap-2">
           {/* My Orders - Only when signed in */}
-          <SignedIn>
+          <Show when="signed-in">
             <Button asChild variant="ghost" size="sm">
               <Link href="/orders" className="flex items-center gap-2">
                 <Package className="h-5 w-5" />
                 <span className="hidden sm:inline">Orders</span>
               </Link>
             </Button>
-          </SignedIn>
+          </Show>
 
           {/* AI Shopping Assistant */}
           {!isChatOpen && (
@@ -156,7 +156,7 @@ export function Header() {
           </Button>
 
           {/* User */}
-          <SignedIn>
+          <Show when="signed-in">
             <UserButton
               afterSwitchSessionUrl="/"
               appearance={{
@@ -173,14 +173,14 @@ export function Header() {
                 />
               </UserButton.MenuItems>
             </UserButton>
-          </SignedIn>
-          <SignedOut>
+          </Show>
+          <Show when="signed-out">
             <SignInButton mode="modal">
               <Button variant="ghost" size="icon">
                 <User className="h-5 w-5" />
               </Button>
             </SignInButton>
-          </SignedOut>
+          </Show>
         </div>
       </div>
     </header>
